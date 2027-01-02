@@ -15,8 +15,8 @@ final class ClientRepository
         'phoneNumber',
         'canReceiveAnonymous',
         'address',
-        'cityId',
-        'stateId',
+        'city',
+        'state',
         'gst',
         'aadhar',
         'pan',
@@ -81,7 +81,7 @@ final class ClientRepository
         $sql = sprintf(
             'UPDATE clients SET %s
              OUTPUT INSERTED.id, INSERTED.name, INSERTED.phoneNumber, INSERTED.canReceiveAnonymous,
-                    INSERTED.address, INSERTED.cityId, INSERTED.stateId, INSERTED.gst, INSERTED.aadhar, INSERTED.pan, INSERTED.createdBy
+                    INSERTED.address, INSERTED.city, INSERTED.state, INSERTED.gst, INSERTED.aadhar, INSERTED.pan, INSERTED.createdBy
              WHERE id = :id',
             implode(', ', $assignments)
         );
@@ -94,7 +94,7 @@ final class ClientRepository
     {
         $row = Query::one(
             $this->pdo,
-            'SELECT id, name, phoneNumber, canReceiveAnonymous, address, cityId, stateId, gst, aadhar, pan, createdBy
+            'SELECT id, name, phoneNumber, canReceiveAnonymous, address, city, state, gst, aadhar, pan, createdBy
              FROM clients
              WHERE id = :id',
             ['id' => $clientId]

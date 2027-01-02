@@ -1,8 +1,8 @@
 <?php
-
 declare(strict_types=1);
 
 namespace infra;
+
 use RuntimeException;
 
 final class Sms
@@ -11,24 +11,26 @@ final class Sms
     {
         self::send(
             $phoneNumber,
-            "Your verification code is {$otp}."
+            "Your OTP for log in MakLife App is : {$otp}."
         );
     }
 
     public static function send(string $phoneNumber, string $message): void
     {
-        $endpoint = $_ENV['SMS_API_URL'] ?? getenv('SMS_API_URL') ?: '';
-        $apiKey = $_ENV['SMS_API_KEY'] ?? getenv('SMS_API_KEY') ?: '';
-        $senderId = $_ENV['SMS_SENDER_ID'] ?? getenv('SMS_SENDER_ID') ?: '';
+        $endpoint = "https://pixabits.ai/api/sms/send";
+        $apiKey = "4f5efd0f16e58d4da5c9908590df1f1eb1c1b37a";
 
         if ($endpoint === '' || $apiKey === '') {
             throw new RuntimeException('SMS provider credentials are not configured.');
         }
 
         $payload = json_encode([
-            'to' => $phoneNumber,
+            'api_key' => $apiKey,
+            'dltTemplateId' => '1207162366194576833',
+            'senderId' => 'MAKLIF',
+            'to' => "91{$phoneNumber}",
             'message' => $message,
-            'sender' => $senderId,
+            'filterDnd' => false
         ], JSON_THROW_ON_ERROR);
 
         $ch = curl_init($endpoint);
@@ -40,7 +42,6 @@ final class Sms
             CURLOPT_POST => true,
             CURLOPT_HTTPHEADER => [
                 'Content-Type: application/json',
-                'Authorization: Bearer ' . $apiKey,
             ],
             CURLOPT_POSTFIELDS => $payload,
             CURLOPT_RETURNTRANSFER => true,

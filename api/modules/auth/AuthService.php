@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Modules\Auth;
+namespace modules\auth;
 
 use infra\Sms;
 use modules\auth\AuthRepository;
@@ -18,7 +18,7 @@ final class AuthService
         private Sms $smsApi
     ) {}
 
-    public function initateOtp(string $phoneNumber): void
+    public function initiateOtp(string $phoneNumber): void
     {
         $otp = str_pad((string) random_int(0, 9999), 4, '0', STR_PAD_LEFT);
         if ($this->authRepo->setOtp($phoneNumber, $otp)) {

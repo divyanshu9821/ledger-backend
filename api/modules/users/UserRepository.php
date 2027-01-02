@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace modules\users;
@@ -9,7 +10,7 @@ use PDO;
 final class UserRepository
 {
 
-    public function __construct(private PDO $pdo){}
+    public function __construct(private PDO $pdo) {}
 
     /** @return array<string, mixed>|null */
     public function fetchByUserId(int|string $userId): ?array
@@ -36,6 +37,6 @@ final class UserRepository
     {
         return $userId !== null && $userId !== ''
             ? $this->fetchByUserId($userId)
-            : $this->fetchByPhoneNumber($phoneNumber);
+            : $this->fetchByPhoneNumber((string)$phoneNumber);
     }
 }
